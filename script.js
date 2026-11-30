@@ -116,16 +116,169 @@ function celebrate() {
 }
 
 // ===================================
-// ORIGINAL BIRTHDAY COUNTDOWN
+// COUNTDOWN
+// December 1, 2026 - 6:00 PM Philippine Time
 // ===================================
-
-// December 1, 2026 at 6:00 PM Philippine Time
 
 const unlockDate = new Date(
     "2026-12-01T18:00:00+08:00"
 ).getTime();
 
 let countdownInterval = null;
+
+// ===================================
+// CATCH THE HEARTS GAME
+// ===================================
+
+let heartScore = 0;
+let heartTimeLeft = 30;
+let gameRunning = false;
+
+let gameSpawnInterval = null;
+let gameTimerInterval = null;
+
+function startHeartGame() {
+    const panel = document.getElementById("heartGamePanel");
+    const arena = document.getElementById("heartArena");
+    const startButton = document.getElementById("startGameButton");
+    const replayButton = document.getElementById("replayGameButton");
+    const message = document.getElementById("heartGameMessage");
+    const scoreDisplay = document.getElementById("heartScore");
+    const timeDisplay = document.getElementById("heartTime");
+
+    if (
+        !panel ||
+        !arena ||
+        !startButton ||
+        !replayButton ||
+        !message ||
+        !scoreDisplay ||
+        !timeDisplay
+    ) {
+        console.error("Catch the Hearts game elements are missing.");
+        return;
+    }
+
+    // Stop any previous game
+    clearInterval(gameSpawnInterval);
+    clearInterval(gameTimerInterval);
+
+    heartScore = 0;
+    heartTimeLeft = 30;
+    gameRunning = true;
+
+    arena.innerHTML = "";
+    panel.style.display = "block";
+
+    startButton.style.display = "none";
+    replayButton.style.display = "none";
+
+    scoreDisplay.textContent = "0";
+    timeDisplay.textContent = "30";
+
+    message.textContent = "Catch 10 hearts before time runs out! 💗";
+
+    // Create the first heart immediately
+    createHeart();
+
+    // Keep creating hearts
+    gameSpawnInterval = setInterval(createHeart, 700);
+
+    // Game timer
+    gameTimerInterval = setInterval(() => {
+        if (!gameRunning) return;
+
+        heartTimeLeft--;
+
+        timeDisplay.textContent = heartTimeLeft;
+
+        if (heartTimeLeft <= 0) {
+            finishHeartGame(false);
+        }
+    }, 1000);
+}
+
+function createHeart() {
+    if (!gameRunning) return;
+
+    const arena = document.getElementById("heartArena");
+
+    if (!arena) return;
+
+    const heart = document.createElement("button");
+
+    heart.type = "button";
+    heart.className = "heart-target";
+
+    const heartSymbols = ["💗", "💕", "💖", "💘", "❤️"];
+
+    heart.textContent = heartSymbols[
+        Math.floor(Math.random() * heartSymbols.length)
+    ];
+
+    const maxLeft = Math.max(0, arena.clientWidth - 42);
+
+    heart.style.left = Math.random() * maxLeft + "px";
+
+    // Catching a heart
+    heart.addEventListener("click", () => {
+        if (!gameRunning || !heart.isConnected) return;
+
+        heartScore++;
+
+        document.getElementById("heartScore").textContent = heartScore;
+
+        heart.remove();
+
+        if (heartScore >= 10) {
+            finishHeartGame(true);
+        }
+    });
+
+    // Remove heart after it falls
+    heart.addEventListener("animationend", () => {
+        heart.remove();
+    });
+
+    arena.appendChild(heart);
+}
+
+function finishHeartGame(won, customMessage = null) {
+    if (!gameRunning) return;
+
+    gameRunning = false;
+
+    clearInterval(gameSpawnInterval);
+    clearInterval(gameTimerInterval);
+
+    const arena = document.getElementById("heartArena");
+    const message = document.getElementById("heartGameMessage");
+    const replayButton = document.getElementById("replayGameButton");
+
+    if (arena) {
+        arena.innerHTML = "";
+    }
+
+    if (message) {
+        if (customMessage) {
+            message.textContent = customMessage;
+        } else if (won) {
+            message.textContent =
+                "Yay! You caught 10 hearts! You're amazing, Kate! 💗🎉";
+        } else {
+            message.textContent =
+                "Time's up! That's okay. You're still special! 💕";
+        }
+    }
+
+    if (replayButton) {
+        replayButton.style.display = "inline-block";
+    }
+}
+
+// ===================================
+// UPDATE COUNTDOWN
+// ===================================
 
 function updateCountdown() {
     const countdownScreen =
@@ -149,6 +302,7 @@ function updateCountdown() {
 
     const distance = unlockDate - Date.now();
 
+    // Countdown finished
     if (distance <= 0) {
         countdownScreen.style.display = "none";
 
@@ -157,13 +311,18 @@ function updateCountdown() {
         }
 
         if (gameRunning) {
-            finishHeartGame(false, "Your birthday surprise is ready! 💗");
+            finishHeartGame(
+                false,
+                "Your birthday surprise is ready! 💗"
+            );
         }
 
         return;
     }
 
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
 
     const hours = Math.floor(
         (distance % (1000 * 60 * 60 * 24)) /
@@ -186,133 +345,7 @@ function updateCountdown() {
 }
 
 // ===================================
-// CATCH THE HEARTS GAME
-// ===================================
-
-let heartScore = 0;
-let heartTimeLeft = 30;
-let gameRunning = false;
-
-let gameSpawnInterval = null;
-let gameTimerInterval = null;
-
-function startHeartGame() {
-    const panel = document.getElementById("heartGamePanel");
-    const arena = document.getElementById("heartArena");
-    const startButton = document.getElementById("startGameButton");
-    const replayButton = document.getElementById("replayGameButton");
-    const message = document.getElementById("heartGameMessage");
-
-    if (!panel || !arena) return;
-
-    // Clear previous game
-    clearInterval(gameSpawnInterval);
-    clearInterval(gameTimerInterval);
-
-    heartScore = 0;
-    heartTimeLeft = 30;
-    gameRunning = true;
-
-    arena.innerHTML = "";
-    panel.style.display = "block";
-
-    startButton.style.display = "none";
-    replayButton.style.display = "none";
-
-    document.getElementById("heartScore").textContent = "0";
-    document.getElementById("heartTime").textContent = "30";
-
-    message.textContent = "Catch 10 hearts before time runs out! 💗";
-
-    // Start creating falling hearts
-    createHeart();
-
-    gameSpawnInterval = setInterval(createHeart, 650);
-
-    // Game timer
-    gameTimerInterval = setInterval(() => {
-        heartTimeLeft--;
-
-        document.getElementById("heartTime").textContent =
-            heartTimeLeft;
-
-        if (heartTimeLeft <= 0) {
-            finishHeartGame(false);
-        }
-
-    }, 1000);
-}
-
-function createHeart() {
-    if (!gameRunning) return;
-
-    const arena = document.getElementById("heartArena");
-
-    if (!arena) return;
-
-    const heart = document.createElement("button");
-
-    heart.type = "button";
-    heart.className = "heart-target";
-    heart.textContent = ["💗", "💕", "💖", "💘", "❤️"][
-        Math.floor(Math.random() * 5)
-    ];
-
-    heart.style.left =
-        Math.random() * (arena.clientWidth - 40) + "px";
-
-    heart.addEventListener("click", () => {
-        if (!gameRunning) return;
-
-        heartScore++;
-
-        document.getElementById("heartScore").textContent =
-            heartScore;
-
-        heart.remove();
-
-        if (heartScore >= 10) {
-            finishHeartGame(true);
-        }
-    });
-
-    heart.addEventListener("animationend", () => {
-        heart.remove();
-    });
-
-    arena.appendChild(heart);
-}
-
-function finishHeartGame(won, customMessage = null) {
-    gameRunning = false;
-
-    clearInterval(gameSpawnInterval);
-    clearInterval(gameTimerInterval);
-
-    const arena = document.getElementById("heartArena");
-    const message = document.getElementById("heartGameMessage");
-    const replayButton = document.getElementById("replayGameButton");
-    const startButton = document.getElementById("startGameButton");
-
-    if (arena) {
-        arena.innerHTML = "";
-    }
-
-    if (customMessage) {
-        message.textContent = customMessage;
-    } else if (won) {
-        message.textContent =
-            "Yay! You caught 10 hearts! You're amazing, Kate! 💗🎉";
-    } else {
-        message.textContent =
-            "Time's up! That's okay. You're still special! 💕";
-    }
-
-    replayButton.style.display = "inline-block";
-}
-
-// ===================================
-// START THE ORIGINAL COUNTDOWN
+// START COUNTDOWN
 // ===================================
 
 updateCountdown();
