@@ -226,6 +226,40 @@
     </div>
 </section>
 
+
+<!-- CATCH THE HEARTS GAME -->
+<div class="heart-game">
+
+    <p class="game-intro">💗 A little game while you wait! 💗</p>
+
+    <button id="startGameButton" onclick="startHeartGame()">
+        Play Catch the Hearts 💕
+    </button>
+
+    <div id="heartGamePanel" class="heart-game-panel">
+
+        <div class="game-scoreboard">
+            <div>Score: <span id="heartScore">0</span>/10</div>
+            <div>Time: <span id="heartTime">30</span>s</div>
+        </div>
+
+        <div id="heartArena" class="heart-arena"></div>
+
+        <p id="heartGameMessage">
+            Catch 10 hearts before time runs out!
+        </p>
+
+        <button id="replayGameButton"
+                onclick="startHeartGame()"
+                style="display:none;">
+            Play Again 💗
+        </button>
+
+    </div>
+
+</div>
+
+
 <script src="script.js?v=7"></script>
 
 </body>
