@@ -120,13 +120,15 @@ function celebrate() {
 }
 
 // ===================================
-// BIRTHDAY COUNTDOWN
+// ORIGINAL BIRTHDAY COUNTDOWN
 // ===================================
 
-// TEST: 5 MINUTES
-// Starts a fresh countdown whenever the page loads.
+// December 1, 2026 at exactly 6:00 PM
+// Philippine Time (UTC+8)
 
-const unlockDate = Date.now() + (5 * 60 * 1000);
+const unlockDate = new Date(
+    "2026-12-01T18:00:00+08:00"
+).getTime();
 
 let countdownInterval = null;
 
@@ -152,7 +154,7 @@ function updateCountdown() {
 
     const distance = unlockDate - Date.now();
 
-    // Countdown finished: reveal birthday website
+    // Reveal birthday website when countdown ends
     if (distance <= 0) {
         countdownScreen.style.display = "none";
 
