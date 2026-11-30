@@ -340,7 +340,7 @@ function createHeart() {
     arena.appendChild(heart);
 }
 
-function finishHeartGame(won) {
+function finishHeartGame(won, customMessage = null) {
     if (!gameRunning) return;
 
     gameRunning = false;
