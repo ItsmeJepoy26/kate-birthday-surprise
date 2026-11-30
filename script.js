@@ -158,6 +158,43 @@ function updateCountdown() {
         (1000 * 60)
     );
 
+    
+// ===================================
+// BIRTHDAY COUNTDOWN
+// ===================================
+
+const unlockDate = new Date(
+    "2026-12-01T18:00:00+08:00"
+).getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    const distance = unlockDate - now;
+
+    const countdownScreen =
+        document.getElementById("countdownScreen");
+
+    if (!countdownScreen) return;
+
+    if (distance <= 0) {
+        countdownScreen.style.display = "none";
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
     const seconds = Math.floor(
         (distance % (1000 * 60)) / 1000
     );
@@ -175,8 +212,7 @@ function updateCountdown() {
         String(seconds).padStart(2, "0");
 }
 
-// Check immediately when website loads
 updateCountdown();
 
-// Update countdown every second
-countdownInterval = setInterval(updateCountdown, 1000);
+setInterval(updateCountdown, 1000);
+
