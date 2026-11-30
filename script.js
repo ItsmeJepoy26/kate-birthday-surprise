@@ -161,16 +161,16 @@ function updateCountdown() {
 // BIRTHDAY COUNTDOWN
 // ===================================
 
-const unlockDate = new Date(
-    "2026-12-01T18:00:00+08:00"
-).getTime();
+// ===================================
+// TEST COUNTDOWN - 10 MINUTES
+// ===================================
+
+let unlockDate = Date.now() + (10 * 60 * 1000);
 
 function updateCountdown() {
-    const now = Date.now();
-    const distance = unlockDate - now;
+    const distance = unlockDate - Date.now();
 
-    const countdownScreen =
-        document.getElementById("countdownScreen");
+    const countdownScreen = document.getElementById("countdownScreen");
 
     if (!countdownScreen) return;
 
@@ -179,38 +179,17 @@ function updateCountdown() {
         return;
     }
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
 
-    const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) /
-        (1000 * 60 * 60)
-    );
-
-    const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) /
-        (1000 * 60)
-    );
-
-    const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-    );
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
 
