@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise 💗</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="background-effects" id="effects"></div>
+
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
+    <div class="content">
+        <div class="glow">✨ A SPECIAL SURPRISE ✨</div>
+        <h1>Happy 18th Birthday, Kate!</h1>
+        <p>Someone special deserves something special.</p>
+        <div class="gift">🎁</div>
+        <button onclick="nextPage(2)">Open Your Surprise 💗</button>
+    </div>
+</section>
+
+<!-- PAGE 2: LETTER -->
+<section class="page" id="page2">
+    <div class="content">
+        <h2>A Little Letter For You 💌</h2>
+        <div class="envelope" onclick="openLetter()">💌</div>
+        <p>Tap the envelope to open your letter.</p>
+
+        <div class="letter" id="letter">
+            <h2>Dear Someone Special,</h2>
+            
+<p>
+    Finally, 18 na gyud ka! Hahaha. I hope nga ma-enjoy nimo imong special day and may it be filled with happiness, laughter, and beautiful memories. Another chapter na pud ni sa imong life, and I hope nga daghan pa kag ma-experience nga good things along the way.
+
+    Although layo ta sa usag usa and dili ko kauban nimo to celebrate this special day, I just want to let you know nga I'm genuinely wishing you all the best. I hope nga ma-achieve nimo imong mga dreams and goals in life. Always remember to take care of yourself, enjoy every moment, and don't be too hard on yourself whenever things don't go as planned.
+
+    I know nga daghan pa kag maagian nga challenges as you grow older, but I hope nga you'll always find the strength to face them. Padayon lang sa imong mga pangandoy, and never lose that smile of yours.
+</p>
+
+<p>
+    Also, thank you for being someone nga nakaila ko and someone nga naka-share kog conversations and little moments with. I may not always express it, but I genuinely appreciate those things.
+
+    You know, bisan simple ra atong mga conversations, I still appreciate those little moments. Sometimes, dili man kinahanglan nga dagko or special kaayo ang mga butang para mahimong memorable. Even simple conversations can make someone's day a little better, and I'm glad nga naka-meet ko og someone like you.
+
+    I hope nga as you enter this new chapter of your life, you'll meet people who genuinely appreciate you, support you, and bring out the best in you. And whatever happens, I hope you never forget how valuable you are as a person.
+
+    Also, don't forget to enjoy your youth. Ayaw pagdali sa tanan butang. Take your time, learn from your experiences, make mistakes, laugh a little louder, and create memories nga someday imong ma-look back with a smile.
+</p>
+
+<p>
+    Enjoy your day, Kate! You deserve to be happy, not just today but every day. May God continue to guide you, bless you, and protect you wherever life takes you.
+
+    Once again, Happy 18th Birthday! Stay happy, stay healthy, and keep being you. I hope life treats you kindly. God bless always! ❤️
+</p>
+
+<p>Always remember how special you are. 💗</p>
+
+<p>- Kuya Jepoy</p>
+
+
+        </div>
+
+        <div class="navigation">
+            <button class="secondary" onclick="nextPage(1)">← Back</button>
+            <button onclick="nextPage(3)">Next →</button>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 3: MEMORIES -->
+<section class="page" id="page3">
+    <div class="content">
+        <h2>Beautiful Memories 📸</h2>
+        <p>Little moments, precious memories.</p>
+
+        <div class="gallery">
+            <img src="images/1.jpg" alt="Memory 1">
+            <img src="images/2.jpg" alt="Memory 2">
+            <img src="images/3.jpg" alt="Memory 3">
+        </div>
+
+        <div class="navigation">
+            <button class="secondary" onclick="nextPage(2)">← Back</button>
+            <button onclick="nextPage(4)">Next →</button>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 4: VIDEO AND MUSIC -->
+<section class="page" id="page4">
+    <div class="content">
+        <h2>A Special Video Just For You 🎥</h2>
+        <p>Here's a little something to make you smile.</p>
+
+        <video controls playsinline>
+            <source src="videos/1.mp4" type="video/mp4">
+        </video>
+
+        <div class="music-box">
+            <h3>🎵 A Little Music - First song we Duet</h3>
+            <audio id="birthdayMusic" controls loop>
+                <source src="music/Kristyanong Inlab.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="navigation">
+            <button class="secondary" onclick="nextPage(3)">← Back</button>
+            <button onclick="nextPage(5)">Final Surprise →</button>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 5: FINAL SURPRISE -->
+<section class="page" id="page5">
+    <div class="content">
+        <div class="glow">THE FINAL SURPRISE ✨</div>
+        <h1>Make a Wish! 🎂</h1>
+
+        <div class="cake" id="cake">🎂</div>
+
+        <p>Close your eyes, make a wish, and let the magic happen.</p>
+
+        <button onclick="celebrate()">Make a Wish! 🎉</button>
+
+        <h2 id="wishMessage"></h2>
+
+        <button class="secondary" onclick="nextPage(1)">Start Again ↻</button>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
