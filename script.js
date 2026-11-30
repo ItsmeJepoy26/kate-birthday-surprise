@@ -119,9 +119,7 @@ function celebrate() {
 // December 1, 2026 at 6:00 PM
 // Philippine Time (UTC+8)
 
-const unlockDate = new Date(
-    "2026-12-01T18:00:00+08:00"
-).getTime();
+const unlockDate = Date.now() + (10 * 60 * 1000);
 
 const countdownScreen =
     document.getElementById("countdownScreen");
