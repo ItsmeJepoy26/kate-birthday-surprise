@@ -1,7 +1,10 @@
 
 let currentPage = 1;
 
-// Switch between pages
+// ===================================
+// PAGE NAVIGATION
+// ===================================
+
 function nextPage(pageNumber) {
     const current = document.querySelector(".page.active");
 
@@ -10,34 +13,59 @@ function nextPage(pageNumber) {
     }
 
     const next = document.getElementById("page" + pageNumber);
-    next.classList.add("active");
+
+    if (next) {
+        next.classList.add("active");
+    }
 
     currentPage = pageNumber;
 
-    // Pause video when leaving its page
+    // Pause YouTube video when leaving page 4
     if (pageNumber !== 4) {
-        document.querySelector("video").pause();
+        const video = document.querySelector(".video-container iframe");
+
+        if (video) {
+            video.contentWindow.postMessage(
+                JSON.stringify({
+                    event: "command",
+                    func: "pauseVideo",
+                    args: []
+                }),
+                "*"
+            );
+        }
     }
 }
 
-// Open the birthday letter
+// ===================================
+// OPEN BIRTHDAY LETTER
+// ===================================
+
 function openLetter() {
     document.getElementById("letter").classList.toggle("open");
 }
 
-// Floating hearts and stars
+// ===================================
+// FLOATING HEARTS AND STARS
+// ===================================
+
 const symbols = ["💗", "💕", "✨", "🌸", "💖"];
 
 function createFloating() {
     const item = document.createElement("div");
 
     item.className = "floating";
+
     item.textContent =
         symbols[Math.floor(Math.random() * symbols.length)];
 
     item.style.left = Math.random() * 100 + "%";
-    item.style.fontSize = (15 + Math.random() * 25) + "px";
-    item.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    item.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    item.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
 
     document.getElementById("effects").appendChild(item);
 
@@ -46,7 +74,10 @@ function createFloating() {
 
 setInterval(createFloating, 600);
 
-// Birthday celebration
+// ===================================
+// BIRTHDAY CELEBRATION
+// ===================================
+
 function celebrate() {
     document.getElementById("wishMessage").textContent =
         "May all your wishes come true! You deserve all the happiness! 💖";
@@ -63,15 +94,89 @@ function celebrate() {
         const piece = document.createElement("div");
 
         piece.className = "confetti";
+
         piece.style.left = Math.random() * 100 + "vw";
+
         piece.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
 
-        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
-        piece.style.animationDelay = Math.random() * 1.5 + "s";
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
 
         document.body.appendChild(piece);
 
         setTimeout(() => piece.remove(), 6000);
     }
 }
+
+// ===================================
+// BIRTHDAY COUNTDOWN
+// ===================================
+
+// December 1, 2026 at 6:00 PM
+// Philippine Time (UTC+8)
+
+const unlockDate = new Date(
+    "2026-12-01T18:00:00+08:00"
+).getTime();
+
+const countdownScreen =
+    document.getElementById("countdownScreen");
+
+let countdownInterval;
+
+function updateCountdown() {
+
+    const now = Date.now();
+
+    const distance = unlockDate - now;
+
+    // Unlock birthday website
+    if (distance <= 0) {
+
+        countdownScreen.style.display = "none";
+
+        clearInterval(countdownInterval);
+
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+// Check immediately when website loads
+updateCountdown();
+
+// Update countdown every second
+countdownInterval = setInterval(updateCountdown, 1000);
