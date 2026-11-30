@@ -42,7 +42,11 @@ function nextPage(pageNumber) {
 // ===================================
 
 function openLetter() {
-    document.getElementById("letter").classList.toggle("open");
+    const letter = document.getElementById("letter");
+
+    if (letter) {
+        letter.classList.toggle("open");
+    }
 }
 
 // ===================================
@@ -53,12 +57,16 @@ const symbols = ["💗", "💕", "✨", "🌸", "💖"];
 
 function createFloating() {
     const effects = document.getElementById("effects");
+
     if (!effects) return;
 
     const item = document.createElement("div");
 
     item.className = "floating";
-    item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    item.textContent = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
     item.style.left = Math.random() * 100 + "%";
     item.style.fontSize = (15 + Math.random() * 25) + "px";
     item.style.animationDuration = (5 + Math.random() * 5) + "s";
@@ -95,10 +103,15 @@ function celebrate() {
 
         piece.className = "confetti";
         piece.style.left = Math.random() * 100 + "vw";
+
         piece.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
-        piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
 
         document.body.appendChild(piece);
 
@@ -107,44 +120,72 @@ function celebrate() {
 }
 
 // ===================================
-// BIRTHDAY COUNTDOWN - 10 MINUTE TEST
+// BIRTHDAY COUNTDOWN
 // ===================================
 
-// Starts a fresh 10-minute countdown whenever the page loads.
+// TEST: 5 MINUTES
+// Starts a fresh countdown whenever the page loads.
+
 const unlockDate = Date.now() + (5 * 60 * 1000);
 
-const countdownScreen = document.getElementById("countdownScreen");
+let countdownInterval = null;
 
 function updateCountdown() {
-    if (!countdownScreen) return;
+    const countdownScreen =
+        document.getElementById("countdownScreen");
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    if (
+        !countdownScreen ||
+        !daysElement ||
+        !hoursElement ||
+        !minutesElement ||
+        !secondsElement
+    ) {
+        console.error("Countdown elements not found!");
+        return;
+    }
 
     const distance = unlockDate - Date.now();
 
-    // Unlock birthday website when countdown ends
+    // Countdown finished: reveal birthday website
     if (distance <= 0) {
         countdownScreen.style.display = "none";
-        clearInterval(countdownInterval);
+
+        if (countdownInterval !== null) {
+            clearInterval(countdownInterval);
+        }
+
         return;
     }
 
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((distance / (1000 * 60)) % 60);
-    const seconds = Math.floor((distance / 1000) % 60);
 
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
+    const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
 
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
+    const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
 
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
+    const seconds = Math.floor(
+        (distance % (1000 * 60)) / 1000
+    );
 
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
+// Start countdown
 updateCountdown();
 
-const countdownInterval = setInterval(updateCountdown, 1000);
+countdownInterval = setInterval(updateCountdown, 1000);
