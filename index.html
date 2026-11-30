@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Birthday Surprise 💗</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -14,7 +14,6 @@
     <div class="countdown-content">
 
         <div class="countdown-gift">🎁</div>
-
         <div class="glow">✨ A SPECIAL SURPRISE AWAITS YOU ✨</div>
 
         <h1>Something Special Is Coming!</h1>
@@ -23,27 +22,50 @@
         <p>But you'll have to wait a little longer...</p>
 
         <div class="countdown-timer">
-
             <div class="time-box">
                 <span id="days">00</span>
                 <small>Days</small>
             </div>
-
             <div class="time-box">
                 <span id="hours">00</span>
                 <small>Hours</small>
             </div>
-
             <div class="time-box">
                 <span id="minutes">00</span>
                 <small>Minutes</small>
             </div>
-
             <div class="time-box">
                 <span id="seconds">00</span>
                 <small>Seconds</small>
             </div>
+        </div>
 
+        <!-- CATCH THE HEARTS GAME -->
+        <div class="heart-game">
+            <p class="game-intro">💗 A little game while you wait! 💗</p>
+
+            <button id="startGameButton" onclick="startHeartGame()">
+                Play Catch the Hearts 💕
+            </button>
+
+            <div id="heartGamePanel" class="heart-game-panel">
+                <div class="game-scoreboard">
+                    <div>Score: <span id="heartScore">0</span>/10</div>
+                    <div>Time: <span id="heartTime">30</span>s</div>
+                </div>
+
+                <div id="heartArena" class="heart-arena"></div>
+
+                <p id="heartGameMessage">
+                    Catch 10 hearts before time runs out!
+                </p>
+
+                <button id="replayGameButton"
+                        onclick="startHeartGame()"
+                        style="display:none;">
+                    Play Again 💗
+                </button>
+            </div>
         </div>
 
         <p class="unlock-message">
@@ -51,7 +73,6 @@
         </p>
 
         <div class="countdown-heart">💗</div>
-
     </div>
 </div>
 
@@ -61,34 +82,26 @@
 <!-- PAGE 1: WELCOME -->
 <section class="page active" id="page1">
     <div class="content">
-
         <div class="glow">✨ A SPECIAL SURPRISE ✨</div>
-
         <h1>Happy 18th Birthday, Kate!</h1>
-
         <p>Someone special deserves something special.</p>
-
         <div class="gift">🎁</div>
 
         <button onclick="nextPage(2)">
             Open Your Surprise 💗
         </button>
-
     </div>
 </section>
 
 <!-- PAGE 2: LETTER -->
 <section class="page" id="page2">
     <div class="content">
-
         <h2>A Little Letter For You 💌</h2>
 
         <div class="envelope" onclick="openLetter()">💌</div>
-
         <p>Tap the envelope to open your letter.</p>
 
         <div class="letter" id="letter">
-
             <h2>Dear Someone Special,</h2>
 
             <p>
@@ -116,30 +129,20 @@
             </p>
 
             <p>Always remember how special you are. 💗</p>
-
             <p>- Kuya Jepoy</p>
-
         </div>
 
         <div class="navigation">
-            <button class="secondary" onclick="nextPage(1)">
-                ← Back
-            </button>
-
-            <button onclick="nextPage(3)">
-                Next →
-            </button>
+            <button class="secondary" onclick="nextPage(1)">← Back</button>
+            <button onclick="nextPage(3)">Next →</button>
         </div>
-
     </div>
 </section>
 
 <!-- PAGE 3: MEMORIES -->
 <section class="page" id="page3">
     <div class="content">
-
         <h2>Beautiful Memories 📸</h2>
-
         <p>Little moments, precious memories.</p>
 
         <div class="gallery">
@@ -149,24 +152,16 @@
         </div>
 
         <div class="navigation">
-            <button class="secondary" onclick="nextPage(2)">
-                ← Back
-            </button>
-
-            <button onclick="nextPage(4)">
-                Next →
-            </button>
+            <button class="secondary" onclick="nextPage(2)">← Back</button>
+            <button onclick="nextPage(4)">Next →</button>
         </div>
-
     </div>
 </section>
 
 <!-- PAGE 4: VIDEO AND MUSIC -->
 <section class="page" id="page4">
     <div class="content">
-
         <h2>A Special Video Just For You 🎥</h2>
-
         <p>Here's a little something to make you smile.</p>
 
         <div class="video-container">
@@ -179,88 +174,39 @@
         </div>
 
         <div class="music-box">
-
             <h3>🎵 A Little Music - First song we Duet</h3>
-
             <audio id="birthdayMusic" controls loop>
                 <source src="music/Kristyanong Inlab.mp3" type="audio/mpeg">
             </audio>
-
         </div>
 
         <div class="navigation">
-            <button class="secondary" onclick="nextPage(3)">
-                ← Back
-            </button>
-
-            <button onclick="nextPage(5)">
-                Final Surprise →
-            </button>
+            <button class="secondary" onclick="nextPage(3)">← Back</button>
+            <button onclick="nextPage(5)">Final Surprise →</button>
         </div>
-
     </div>
 </section>
 
 <!-- PAGE 5: FINAL SURPRISE -->
 <section class="page" id="page5">
     <div class="content">
-
         <div class="glow">THE FINAL SURPRISE ✨</div>
-
         <h1>Make a Wish! 🎂</h1>
 
         <div class="cake" id="cake">🎂</div>
 
         <p>Close your eyes, make a wish, and let the magic happen.</p>
 
-        <button onclick="celebrate()">
-            Make a Wish! 🎉
-        </button>
+        <button onclick="celebrate()">Make a Wish! 🎉</button>
 
         <h2 id="wishMessage"></h2>
 
         <button class="secondary" onclick="nextPage(1)">
             Start Again ↻
         </button>
-
     </div>
 </section>
 
-
-<!-- CATCH THE HEARTS GAME -->
-<div class="heart-game">
-
-    <p class="game-intro">💗 A little game while you wait! 💗</p>
-
-    <button id="startGameButton" onclick="startHeartGame()">
-        Play Catch the Hearts 💕
-    </button>
-
-    <div id="heartGamePanel" class="heart-game-panel">
-
-        <div class="game-scoreboard">
-            <div>Score: <span id="heartScore">0</span>/10</div>
-            <div>Time: <span id="heartTime">30</span>s</div>
-        </div>
-
-        <div id="heartArena" class="heart-arena"></div>
-
-        <p id="heartGameMessage">
-            Catch 10 hearts before time runs out!
-        </p>
-
-        <button id="replayGameButton"
-                onclick="startHeartGame()"
-                style="display:none;">
-            Play Again 💗
-        </button>
-
-    </div>
-
-</div>
-
-
-<script src="script.js?v=8"></script>
-
+<script src="script.js?v=9"></script>
 </body>
 </html>
