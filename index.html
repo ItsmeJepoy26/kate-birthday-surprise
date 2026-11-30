@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Birthday Surprise 💗</title>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -40,49 +40,59 @@
             </div>
         </div>
 
-        <!-- CATCH THE HEARTS: BIRTHDAY ARCADE -->
-<div class="heart-game">
-    <p class="game-intro">💗 A little birthday arcade while you wait! 💗</p>
+        <!-- BIRTHDAY ARCADE GAME -->
+        <div class="heart-game">
+            <p class="game-intro">💗 A little birthday arcade while you wait! 💗</p>
 
-    <button id="startGameButton" onclick="startHeartGame()">
-        Play Birthday Arcade 🎮
-    </button>
+            <button id="startGameButton" onclick="startHeartGame()">
+                Play Birthday Arcade 🎮
+            </button>
 
-    <div id="heartGamePanel" class="heart-game-panel">
-        <div class="game-scoreboard">
-            <div>💗 Score: <span id="heartScore">0</span>/30</div>
-            <div>⏱️ Time: <span id="heartTime">60</span>s</div>
+            <div id="heartGamePanel" class="heart-game-panel">
+
+                <div class="game-scoreboard">
+                    <div>💗 Score: <span id="heartScore">0</span>/30</div>
+                    <div>⏱️ Time: <span id="heartTime">60</span>s</div>
+                </div>
+
+                <div class="game-level">
+                    <span id="heartLevel">Level 1: Sweet</span>
+                    <span id="heartCombo">Combo: 0</span>
+                </div>
+
+                <div class="heart-arena" id="heartArena">
+                    <div class="arena-hint">Tap the falling hearts! 💕</div>
+                </div>
+
+                <p id="heartGameMessage">
+                    Catch pink and golden hearts. Avoid the broken ones!
+                </p>
+
+                <div id="birthdayReward" class="birthday-reward">
+                    <div class="reward-gift">💌</div>
+                    <h3>A Little Message For Kate</h3>
+                    <p>
+                        You collected all those hearts, but here's one more:
+                        I hope your life will always be filled with love,
+                        happiness, and beautiful memories. You deserve them all! 💗
+                    </p>
+                    <p class="reward-signature">— Kuya Jepoy</p>
+                </div>
+
+                <button id="replayGameButton"
+                        onclick="startHeartGame()"
+                        style="display:none;">
+                    Play Again 💗
+                </button>
+            </div>
         </div>
 
-        <div class="game-level">
-            <span id="heartLevel">Level 1: Sweet</span>
-            <span id="heartCombo">Combo: 0</span>
-        </div>
-
-        <div class="heart-arena" id="heartArena">
-            <div class="arena-hint">Tap the falling hearts! 💕</div>
-        </div>
-
-        <p id="heartGameMessage">
-            Catch pink and golden hearts. Avoid the broken ones!
+        <p class="unlock-message">
+            Unlocking on December 1, 2026 at 6:00 PM 💌
         </p>
 
-        <div id="birthdayReward" class="birthday-reward">
-            <div class="reward-gift">💌</div>
-            <h3>A Little Message For Kate</h3>
-            <p>
-                You collected all those hearts, but here's one more:
-                I hope your life will always be filled with love,
-                happiness, and beautiful memories. You deserve them all! 💗
-            </p>
-            <p class="reward-signature">— Kuya Jepoy</p>
-        </div>
+        <div class="countdown-heart">💗</div>
 
-        <button id="replayGameButton"
-                onclick="startHeartGame()"
-                style="display:none;">
-            Play Again 💗
-        </button>
     </div>
 </div>
 
@@ -217,6 +227,6 @@
     </div>
 </section>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
