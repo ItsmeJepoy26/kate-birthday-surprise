@@ -280,16 +280,17 @@ audio {
     height: 100%;
     border: none;
 }
-
 /* MOBILE RESPONSIVE LETTER FIX */
 @media screen and (max-width: 600px) {
 
     #page2 {
         height: 100vh;
+        height: 100dvh;
         min-height: 100vh;
         overflow-y: auto !important;
         overflow-x: hidden;
         align-items: flex-start;
+        justify-content: flex-start;
         -webkit-overflow-scrolling: touch;
     }
 
@@ -297,22 +298,36 @@ audio {
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        padding: 25px 18px 40px;
-        margin: auto;
+        padding: 20px 15px 50px;
+        margin: 0 auto;
     }
 
     #page2 .letter {
-        max-height: 65vh;
-        overflow-y: auto;
-        overflow-x: hidden;
+        display: none;
+        width: 100%;
+        max-width: 550px;
+        max-height: none;
+        height: auto;
+        overflow: visible;
         box-sizing: border-box;
-        -webkit-overflow-scrolling: touch;
-        padding: 20px 16px;
+        padding: 22px 18px;
+        margin: 20px auto 30px;
+    }
+
+    #page2 .letter.open {
+        display: block;
     }
 
     #page2 .letter p {
-        line-height: 1.7;
+        line-height: 1.8;
+        text-align: left;
         overflow-wrap: break-word;
+        margin: 14px 0;
+    }
+
+    #page2 .letter h2 {
+        text-align: center;
     }
 }
+
 
