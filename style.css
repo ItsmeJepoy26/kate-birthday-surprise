@@ -389,129 +389,144 @@ audio {
 }
 
 /* ===================================
-   BIRTHDAY ARCADE GAME
+   FIND THE MATCHING HEARTS
 =================================== */
 
 .heart-game {
     width: 100%;
-    max-width: 440px;
+    max-width: 420px;
     margin: 22px auto;
-    text-align: center;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #ffd0e1;
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(217, 77, 121, 0.12);
 }
 
 .game-intro {
     color: #c75c83;
     font-weight: bold;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
+}
+
+.game-title {
+    color: #d94d79;
+    font-size: 22px;
+    margin: 8px 0;
+}
+
+.game-instructions {
+    color: #a66b83;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
 }
 
 .heart-game-panel {
     display: none;
     margin-top: 15px;
-    padding: 15px;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #ffd0e1;
-    border-radius: 22px;
-    box-shadow: 0 8px 25px rgba(217, 77, 121, 0.15);
-}
-
-.game-scoreboard,
-.game-level {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    color: #d94d79;
-    font-weight: bold;
 }
 
 .game-scoreboard {
-    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #d94d79;
     font-size: 15px;
+    font-weight: bold;
 }
 
-.game-level {
-    margin-bottom: 12px;
-    font-size: 13px;
-    color: #a94d70;
-}
+/* CARD GRID */
 
-.heart-arena {
-    position: relative;
+.heart-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
     width: 100%;
-    height: 240px;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 20% 20%, #ffffff 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 40%, #ffffff 0 2px, transparent 3px),
-        linear-gradient(180deg, #fff0f6, #ffe0ec);
-    border: 2px solid #ffc1d8;
-    border-radius: 18px;
-    touch-action: manipulation;
+    max-width: 350px;
+    margin: 0 auto;
 }
 
-.arena-hint {
-    position: absolute;
+/* INDIVIDUAL CARD */
+
+.heart-card {
+    aspect-ratio: 1 / 1;
     width: 100%;
-    top: 48%;
-    color: #d98ba7;
-    font-size: 13px;
-    pointer-events: none;
-}
-
-.heart-target {
-    position: absolute;
-    top: -45px;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    padding: 0;
+    min-width: 0;
     margin: 0;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    box-shadow: none;
-    font-size: 30px;
-    line-height: 1;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #f7b6ce;
+    border-radius: 14px;
+
+    background: linear-gradient(145deg, #ffb6d0, #f78fb3);
+    color: white;
+
+    font-size: clamp(25px, 7vw, 36px);
+
+    box-shadow: 0 4px 9px rgba(217, 77, 121, 0.16);
+
     cursor: pointer;
-    z-index: 2;
-    animation: heartFall 3s linear forwards;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
+
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.heart-target:hover {
-    transform: scale(1.2);
+/* CARD BACK */
+
+.heart-card::before {
+    content: "💗";
+}
+
+.heart-card:hover {
+    transform: none;
+    box-shadow: 0 4px 9px rgba(217, 77, 121, 0.16);
+}
+
+/* CARD REVEALED */
+
+.heart-card.revealed {
+    background: #ffffff;
+    border-color: #e98bad;
+    box-shadow: inset 0 0 8px rgba(217, 77, 121, 0.08);
+}
+
+.heart-card.revealed::before {
+    content: none;
+}
+
+/* MATCHED CARD */
+
+.heart-card.matched {
+    background: #ffe3ee;
+    border-color: #e98bad;
+    opacity: 0.8;
+    cursor: default;
     box-shadow: none;
 }
 
-.heart-target:active {
-    transform: scale(0.75);
+.heart-card:disabled {
+    cursor: default;
 }
 
-.heart-target.golden {
-    filter: drop-shadow(0 0 7px #ffd700);
-}
-
-.heart-target.broken {
-    filter: grayscale(0.2);
-}
-
-@keyframes heartFall {
-    from {
-        top: -45px;
-    }
-    to {
-        top: 245px;
-    }
-}
+/* GAME MESSAGE */
 
 #heartGameMessage {
     color: #a94d70;
     font-size: 14px;
-    margin: 12px 0;
+    margin: 15px 0;
     min-height: 25px;
+    line-height: 1.6;
 }
+
+/* REWARD MESSAGE */
 
 .birthday-reward {
     display: none;
@@ -520,7 +535,6 @@ audio {
     border-radius: 18px;
     padding: 18px;
     margin-top: 15px;
-    animation: letterOpen 0.8s ease;
 }
 
 .birthday-reward.show {
@@ -530,7 +544,6 @@ audio {
 .reward-gift {
     font-size: 42px;
     margin-bottom: 8px;
-    animation: heartbeat 1.5s infinite;
 }
 
 .birthday-reward h3 {
@@ -552,27 +565,12 @@ audio {
     margin-top: 12px;
 }
 
-@keyframes scorePop {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.35);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-.score-pop {
-    animation: scorePop 0.25s ease;
-}
-
 /* ===================================
    MOBILE RESPONSIVE DESIGN
 =================================== */
 
 @media screen and (max-width: 600px) {
+
     .page {
         position: fixed;
         inset: 0;
@@ -668,24 +666,21 @@ audio {
 
     .heart-game {
         max-width: 100%;
+        padding: 13px;
     }
 
-    .heart-arena {
-        height: 210px;
+    .heart-grid {
+        max-width: 310px;
+        gap: 8px;
     }
 
-    .heart-target {
-        font-size: 27px;
-        width: 40px;
-        height: 40px;
+    .heart-card {
+        border-radius: 11px;
+        font-size: 29px;
     }
 
     .game-scoreboard {
         font-size: 13px;
-    }
-
-    .game-level {
-        font-size: 12px;
     }
 
     .countdown-gift {
@@ -708,6 +703,7 @@ audio {
 }
 
 @media (max-width: 400px) {
+
     .countdown-timer {
         gap: 6px;
     }
@@ -716,9 +712,22 @@ audio {
         min-width: 62px;
         padding: 12px 6px;
     }
+
+    .heart-grid {
+        gap: 7px;
+    }
+
+    .heart-game {
+        padding: 10px;
+    }
 }
 
+/* ===================================
+   REDUCED MOTION
+=================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
