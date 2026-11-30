@@ -1,9 +1,9 @@
 
-let currentPage = 1;
-
 // ===================================
 // PAGE NAVIGATION
 // ===================================
+
+let currentPage = 1;
 
 function nextPage(pageNumber) {
     const current = document.querySelector(".page.active");
@@ -20,6 +20,7 @@ function nextPage(pageNumber) {
 
     currentPage = pageNumber;
 
+    // Pause YouTube video when leaving page 4
     if (pageNumber !== 4) {
         const video = document.querySelector(".video-container iframe");
 
@@ -127,19 +128,21 @@ const unlockDate = new Date(
 let countdownInterval = null;
 
 // ===================================
-// CATCH THE HEARTS: BIRTHDAY ARCADE
+// BIRTHDAY ARCADE GAME
 // ===================================
 
 let heartScore = 0;
 let heartTimeLeft = 60;
 let heartCombo = 0;
 let gameRunning = false;
+let currentGameLevel = 1;
 
 let gameSpawnInterval = null;
 let gameTimerInterval = null;
 
 const winningScore = 30;
 
+// Start or restart the game
 function startHeartGame() {
     const panel = document.getElementById("heartGamePanel");
     const arena = document.getElementById("heartArena");
@@ -148,21 +151,31 @@ function startHeartGame() {
     const message = document.getElementById("heartGameMessage");
     const reward = document.getElementById("birthdayReward");
 
-    if (!panel || !arena || !startButton || !replayButton || !message || !reward) {
+    if (
+        !panel ||
+        !arena ||
+        !startButton ||
+        !replayButton ||
+        !message ||
+        !reward
+    ) {
         console.error("Birthday Arcade elements are missing.");
         return;
     }
 
+    // Stop previous game timers
     clearInterval(gameSpawnInterval);
     clearInterval(gameTimerInterval);
 
     heartScore = 0;
     heartTimeLeft = 60;
     heartCombo = 0;
+    currentGameLevel = 1;
     gameRunning = true;
 
     arena.innerHTML = "";
     panel.style.display = "block";
+
     startButton.style.display = "none";
     replayButton.style.display = "none";
     reward.classList.remove("show");
@@ -175,10 +188,13 @@ function startHeartGame() {
     message.textContent =
         "Catch pink and golden hearts. Avoid the broken ones! 💗";
 
+    // First heart appears immediately
     createHeart();
 
+    // Start spawning hearts
     gameSpawnInterval = setInterval(createHeart, 750);
 
+    // Start the 60-second timer
     gameTimerInterval = setInterval(() => {
         if (!gameRunning) return;
 
@@ -193,18 +209,20 @@ function startHeartGame() {
     }, 1000);
 }
 
-// Choose the difficulty based on the score
+// Determine game difficulty
 function getGameLevel() {
     if (heartScore >= 20) {
         return {
+            number: 3,
             name: "Level 3: Love Expert",
-            speed: 1.45,
+            speed: 1.5,
             spawn: 500
         };
     }
 
     if (heartScore >= 10) {
         return {
+            number: 2,
             name: "Level 2: Heart Hunter",
             speed: 1.2,
             spawn: 620
@@ -212,27 +230,36 @@ function getGameLevel() {
     }
 
     return {
+        number: 1,
         name: "Level 1: Sweet",
         speed: 1,
         spawn: 750
     };
 }
 
+// Update difficulty only when the player reaches a new level
 function updateGameDifficulty() {
     const level = getGameLevel();
 
     document.getElementById("heartLevel").textContent =
         level.name;
 
-    // Adjust how frequently hearts appear
-    clearInterval(gameSpawnInterval);
+    if (level.number !== currentGameLevel) {
+        currentGameLevel = level.number;
 
-    gameSpawnInterval = setInterval(
-        createHeart,
-        level.spawn
-    );
+        clearInterval(gameSpawnInterval);
+
+        gameSpawnInterval = setInterval(
+            createHeart,
+            level.spawn
+        );
+
+        document.getElementById("heartGameMessage").textContent =
+            "LEVEL UP! " + level.name + " 🔥";
+    }
 }
 
+// Create a falling heart
 function createHeart() {
     if (!gameRunning) return;
 
@@ -241,7 +268,10 @@ function createHeart() {
     if (!arena) return;
 
     const hint = arena.querySelector(".arena-hint");
-    if (hint) hint.remove();
+
+    if (hint) {
+        hint.remove();
+    }
 
     const heart = document.createElement("button");
 
@@ -253,86 +283,106 @@ function createHeart() {
     let points = 1;
     let type = "pink";
 
+    // 15% chance for golden heart
     if (random < 0.15) {
         heart.textContent = "💛";
         heart.classList.add("golden");
         points = 3;
         type = "golden";
-    } else if (random < 0.25) {
+    }
+
+    // 10% chance for broken heart
+    else if (random < 0.25) {
         heart.textContent = "💔";
         heart.classList.add("broken");
         points = -2;
         type = "broken";
-    } else {
+    }
+
+    // Normal pink heart
+    else {
         const pinkHearts = ["💗", "💕", "💖", "💘", "❤️"];
+
         heart.textContent =
             pinkHearts[Math.floor(Math.random() * pinkHearts.length)];
     }
 
+    // Random horizontal position
     const maxLeft = Math.max(0, arena.clientWidth - 44);
+
     heart.style.left = Math.random() * maxLeft + "px";
 
+    // Faster falling speed as the player levels up
     const level = getGameLevel();
+
     const fallDuration = Math.max(
-        1.25,
+        1.3,
         (3.1 - Math.random() * 0.5) / level.speed
     );
 
     heart.style.animationDuration = fallDuration + "s";
 
+    // Catch heart
     heart.addEventListener("click", () => {
         if (!gameRunning || !heart.isConnected) return;
 
         heart.remove();
 
+        const message = document.getElementById("heartGameMessage");
+
         if (type === "broken") {
             heartScore = Math.max(0, heartScore + points);
             heartCombo = 0;
 
-            document.getElementById("heartGameMessage").textContent =
+            message.textContent =
                 "Oops! Broken heart! -2 points 💔";
         } else {
             heartScore += points;
             heartCombo++;
 
             if (type === "golden") {
-                document.getElementById("heartGameMessage").textContent =
+                message.textContent =
                     "GOLDEN HEART! +3 points! 🌟";
             } else {
-                document.getElementById("heartGameMessage").textContent =
+                message.textContent =
                     "Nice catch! 💗";
             }
 
+            // Combo bonus every 5 consecutive good catches
             if (heartCombo > 0 && heartCombo % 5 === 0) {
                 heartScore += 5;
 
-                document.getElementById("heartGameMessage").textContent =
+                message.textContent =
                     "AMAZING! 5 COMBO BONUS! +5 points! 🔥";
             }
         }
 
-        heartScore = Math.max(0, heartScore);
-
+        // Update score and combo display
         document.getElementById("heartScore").textContent =
             heartScore;
 
         document.getElementById("heartCombo").textContent =
             "Combo: " + heartCombo;
 
+        // Animate score
         const scoreElement = document.getElementById("heartScore");
+
         scoreElement.classList.remove("score-pop");
 
-        // Restart the score animation
         void scoreElement.offsetWidth;
+
         scoreElement.classList.add("score-pop");
 
+        // Check for level changes
         updateGameDifficulty();
 
+        // Check winning condition
         if (heartScore >= winningScore) {
             finishHeartGame(true);
         }
     });
 
+    // Remove heart when it reaches the bottom
     heart.addEventListener("animationend", () => {
         heart.remove();
     });
@@ -340,6 +390,7 @@ function createHeart() {
     arena.appendChild(heart);
 }
 
+// End the game
 function finishHeartGame(won, customMessage = null) {
     if (!gameRunning) return;
 
@@ -357,30 +408,36 @@ function finishHeartGame(won, customMessage = null) {
         arena.innerHTML = "";
     }
 
-   if (customMessage) {
-    message.textContent = customMessage;
-} else if (won) {
-    message.textContent =
-        "YOU DID IT, KATE! 30 POINTS! You're a Heart Champion! 🏆💗";
-
-    if (reward) {
-        reward.classList.add("show");
+    if (customMessage) {
+        message.textContent = customMessage;
     }
 
-    for (let i = 0; i < 12; i++) {
-        setTimeout(createGameCelebrationHeart, i * 120);
+    else if (won) {
+        message.textContent =
+            "YOU DID IT, KATE! 30 POINTS! You're a Heart Champion! 🏆💗";
+
+        if (reward) {
+            reward.classList.add("show");
+        }
+
+        // Celebration animation
+        for (let i = 0; i < 12; i++) {
+            setTimeout(createGameCelebrationHeart, i * 120);
+        }
     }
-} else {
-    message.textContent =
-        "Time's up! You scored " + heartScore +
-        " points. Give it another try, Kate! 💕";
-}
+
+    else {
+        message.textContent =
+            "Time's up! You scored " + heartScore +
+            " points. Give it another try, Kate! 💕";
+    }
 
     if (replayButton) {
         replayButton.style.display = "inline-block";
     }
 }
 
+// Celebration hearts after winning
 function createGameCelebrationHeart() {
     const item = document.createElement("div");
 
@@ -427,7 +484,7 @@ function updateCountdown() {
 
     const distance = unlockDate - Date.now();
 
-    // Countdown finished
+    // Birthday surprise is unlocked
     if (distance <= 0) {
         countdownScreen.style.display = "none";
 
