@@ -90,7 +90,9 @@ p {
 }
 
 @keyframes sparkle {
-    50% { opacity: 0.5; }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 .gift {
@@ -100,7 +102,9 @@ p {
 }
 
 @keyframes float {
-    50% { transform: translateY(-18px) rotate(5deg); }
+    50% {
+        transform: translateY(-18px) rotate(5deg);
+    }
 }
 
 button {
@@ -183,14 +187,6 @@ button:hover {
     box-shadow: 0 10px 25px #e7548070;
 }
 
-video {
-    width: 100%;
-    max-width: 550px;
-    max-height: 45vh;
-    border-radius: 18px;
-    background: #000;
-}
-
 .video-container {
     width: 100%;
     max-width: 850px;
@@ -223,7 +219,9 @@ audio {
 }
 
 @keyframes cakeBounce {
-    50% { transform: translateY(-12px); }
+    50% {
+        transform: translateY(-12px);
+    }
 }
 
 .navigation {
@@ -298,7 +296,6 @@ audio {
         flex: 0 0 auto;
     }
 
-    /* LETTER PAGE */
     #page2 {
         justify-content: flex-start;
         align-items: flex-start;
@@ -342,7 +339,8 @@ audio {
         height: 125px;
     }
 
-    .cake, .gift {
+    .cake,
+    .gift {
         font-size: 90px;
     }
 
@@ -362,6 +360,119 @@ audio {
     audio {
         max-width: 100%;
         margin: 10px 0;
+    }
+}
+
+/* ===================================
+   COUNTDOWN SCREEN
+=================================== */
+
+#countdownScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px 15px;
+    overflow-y: auto;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at top left, #fff0f5, transparent 50%),
+        linear-gradient(135deg, #ffe0ec, #fff1e8, #f4ddf8);
+}
+
+.countdown-content {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 15px;
+    animation: countdownAppear 1.2s ease;
+}
+
+@keyframes countdownAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.countdown-gift {
+    font-size: 90px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.countdown-content h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    margin: 20px 0;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.time-box {
+    background: #ffffffc9;
+    border: 1px solid #ffffff;
+    border-radius: 18px;
+    padding: 18px 12px;
+    min-width: 85px;
+    box-shadow: 0 8px 25px #d94d7925;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    font-weight: bold;
+    color: #e75480;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 5px;
+    color: #9c6179;
+    font-size: 12px;
+}
+
+.unlock-message {
+    color: #d94d79;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.countdown-heart {
+    font-size: 35px;
+    margin-top: 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+@media(max-width: 400px) {
+    .countdown-timer {
+        gap: 8px;
+    }
+
+    .time-box {
+        min-width: 68px;
+        padding: 14px 8px;
     }
 }
 
