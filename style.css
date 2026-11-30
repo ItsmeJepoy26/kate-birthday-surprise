@@ -17,6 +17,10 @@ body {
     overflow: hidden;
 }
 
+/* ===================================
+   BIRTHDAY PAGES
+=================================== */
+
 .page {
     position: fixed;
     inset: 0;
@@ -130,6 +134,10 @@ button:hover {
     color: #d94d79;
 }
 
+/* ===================================
+   LETTER
+=================================== */
+
 .envelope {
     font-size: 110px;
     margin: 20px;
@@ -166,6 +174,10 @@ button:hover {
     }
 }
 
+/* ===================================
+   GALLERY
+=================================== */
+
 .gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -186,6 +198,10 @@ button:hover {
     transform: scale(1.07) rotate(2deg);
     box-shadow: 0 10px 25px #e7548070;
 }
+
+/* ===================================
+   VIDEO AND MUSIC
+=================================== */
 
 .video-container {
     width: 100%;
@@ -212,6 +228,10 @@ audio {
     margin: 10px;
 }
 
+/* ===================================
+   FINAL BIRTHDAY PAGE
+=================================== */
+
 .cake {
     font-size: 120px;
     margin: 25px;
@@ -227,6 +247,10 @@ audio {
 .navigation {
     margin-top: 25px;
 }
+
+/* ===================================
+   BACKGROUND EFFECTS
+=================================== */
 
 #effects {
     position: fixed;
@@ -266,7 +290,9 @@ audio {
     }
 }
 
-/* COUNTDOWN SCREEN */
+/* ===================================
+   COUNTDOWN SCREEN
+=================================== */
 
 #countdownScreen {
     position: fixed;
@@ -363,7 +389,7 @@ audio {
 }
 
 /* ===================================
-   CATCH THE HEARTS: BIRTHDAY ARCADE
+   BIRTHDAY ARCADE GAME
 =================================== */
 
 .heart-game {
@@ -542,33 +568,9 @@ audio {
     animation: scorePop 0.25s ease;
 }
 
-/* MOBILE GAME ADJUSTMENTS */
-
-@media screen and (max-width: 600px) {
-    .heart-game {
-        max-width: 100%;
-    }
-
-    .heart-arena {
-        height: 220px;
-    }
-
-    .heart-target {
-        font-size: 28px;
-        width: 40px;
-        height: 40px;
-    }
-
-    .game-scoreboard {
-        font-size: 13px;
-    }
-
-    .game-level {
-        font-size: 12px;
-    }
-}
-
-/* MOBILE RESPONSIVE DESIGN */
+/* ===================================
+   MOBILE RESPONSIVE DESIGN
+=================================== */
 
 @media screen and (max-width: 600px) {
     .page {
@@ -674,6 +676,16 @@ audio {
 
     .heart-target {
         font-size: 27px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .game-scoreboard {
+        font-size: 13px;
+    }
+
+    .game-level {
+        font-size: 12px;
     }
 
     .countdown-gift {
