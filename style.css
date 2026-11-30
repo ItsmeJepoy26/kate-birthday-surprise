@@ -280,3 +280,39 @@ audio {
     height: 100%;
     border: none;
 }
+
+/* MOBILE RESPONSIVE LETTER FIX */
+@media screen and (max-width: 600px) {
+
+    #page2 {
+        height: 100vh;
+        min-height: 100vh;
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        align-items: flex-start;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #page2 .content {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 25px 18px 40px;
+        margin: auto;
+    }
+
+    #page2 .letter {
+        max-height: 65vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 16px;
+    }
+
+    #page2 .letter p {
+        line-height: 1.7;
+        overflow-wrap: break-word;
+    }
+}
+
