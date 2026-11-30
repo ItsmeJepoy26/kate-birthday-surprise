@@ -357,23 +357,24 @@ function finishHeartGame(won, customMessage = null) {
         arena.innerHTML = "";
     }
 
-    if (won) {
-        message.textContent =
-            "YOU DID IT, KATE! 30 POINTS! You're a Heart Champion! 🏆💗";
+   if (customMessage) {
+    message.textContent = customMessage;
+} else if (won) {
+    message.textContent =
+        "YOU DID IT, KATE! 30 POINTS! You're a Heart Champion! 🏆💗";
 
-        if (reward) {
-            reward.classList.add("show");
-        }
-
-        // Extra celebration hearts
-        for (let i = 0; i < 12; i++) {
-            setTimeout(createGameCelebrationHeart, i * 120);
-        }
-    } else {
-        message.textContent =
-            "Time's up! You scored " + heartScore +
-            " points. Give it another try, Kate! 💕";
+    if (reward) {
+        reward.classList.add("show");
     }
+
+    for (let i = 0; i < 12; i++) {
+        setTimeout(createGameCelebrationHeart, i * 120);
+    }
+} else {
+    message.textContent =
+        "Time's up! You scored " + heartScore +
+        " points. Give it another try, Kate! 💕";
+}
 
     if (replayButton) {
         replayButton.style.display = "inline-block";
