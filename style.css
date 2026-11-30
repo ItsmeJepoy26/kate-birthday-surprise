@@ -5,6 +5,10 @@
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     font-family: Georgia, serif;
     background: linear-gradient(135deg, #ffe0ec, #fff1e8, #f4ddf8);
@@ -21,6 +25,7 @@ body {
     align-items: center;
     text-align: center;
     padding: 25px 18px;
+    overflow-x: hidden;
     overflow-y: auto;
     opacity: 0;
 }
@@ -47,6 +52,8 @@ body {
     padding: 20px;
     position: relative;
     z-index: 2;
+    margin: auto;
+    flex-shrink: 0;
 }
 
 h1 {
@@ -133,8 +140,10 @@ button:hover {
     padding: 25px;
     margin: 20px auto;
     max-width: 550px;
+    width: 100%;
     line-height: 1.8;
     box-shadow: 0 10px 35px #d94d7930;
+    overflow-wrap: break-word;
 }
 
 .letter.open {
@@ -180,6 +189,21 @@ video {
     max-height: 45vh;
     border-radius: 18px;
     background: #000;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 .music-box {
@@ -244,17 +268,100 @@ audio {
     }
 }
 
-@media(max-width: 600px) {
+/* MOBILE RESPONSIVE DESIGN */
+@media screen and (max-width: 600px) {
+
+    .page {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 15px 12px 30px;
+        justify-content: flex-start;
+        align-items: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .page.active {
+        display: flex;
+    }
+
+    .content {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px 5px 35px;
+        margin: auto 0;
+        flex: 0 0 auto;
+    }
+
+    /* LETTER PAGE */
+    #page2 {
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: center;
+    }
+
+    #page2 .content {
+        margin: 0 auto;
+        padding: 15px 5px 45px;
+    }
+
+    #page2 .letter {
+        width: 100%;
+        max-width: 550px;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 22px 17px;
+        margin: 20px auto 30px;
+    }
+
+    #page2 .letter p {
+        font-size: 14px;
+        line-height: 1.85;
+        text-align: left;
+        overflow-wrap: break-word;
+        margin: 15px 0;
+    }
+
+    #page2 .letter h2 {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
     .gallery img {
         height: 125px;
     }
 
-    .content {
-        padding: 10px;
-    }
-
     .cake, .gift {
         font-size: 90px;
+    }
+
+    .envelope {
+        font-size: 85px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+    .video-container {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    audio {
+        max-width: 100%;
+        margin: 10px 0;
     }
 }
 
@@ -265,69 +372,3 @@ audio {
         transition-duration: 0.01ms !important;
     }
 }
-
-.video-container {
-    width: 100%;
-    max-width: 850px;
-    aspect-ratio: 16 / 9;
-    margin: 20px auto;
-    border-radius: 15px;
-    overflow: hidden;
-}
-
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-/* MOBILE RESPONSIVE LETTER FIX */
-@media screen and (max-width: 600px) {
-
-    #page2 {
-        height: 100vh;
-        height: 100dvh;
-        min-height: 100vh;
-        overflow-y: auto !important;
-        overflow-x: hidden;
-        align-items: flex-start;
-        justify-content: flex-start;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    #page2 .content {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        padding: 20px 15px 50px;
-        margin: 0 auto;
-    }
-
-    #page2 .letter {
-        display: none;
-        width: 100%;
-        max-width: 550px;
-        max-height: none;
-        height: auto;
-        overflow: visible;
-        box-sizing: border-box;
-        padding: 22px 18px;
-        margin: 20px auto 30px;
-    }
-
-    #page2 .letter.open {
-        display: block;
-    }
-
-    #page2 .letter p {
-        line-height: 1.8;
-        text-align: left;
-        overflow-wrap: break-word;
-        margin: 14px 0;
-    }
-
-    #page2 .letter h2 {
-        text-align: center;
-    }
-}
-
-
