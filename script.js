@@ -111,7 +111,7 @@ function celebrate() {
 // ===================================
 
 // Starts a fresh 10-minute countdown whenever the page loads.
-const unlockDate = Date.now() + (10 * 60 * 1000);
+const unlockDate = Date.now() + (5 * 60 * 1000);
 
 const countdownScreen = document.getElementById("countdownScreen");
 
