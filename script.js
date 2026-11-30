@@ -6,6 +6,7 @@
 let currentPage = 1;
 
 function nextPage(pageNumber) {
+
     const current = document.querySelector(".page.active");
 
     if (current) {
@@ -22,6 +23,7 @@ function nextPage(pageNumber) {
 
     // Pause YouTube video when leaving page 4
     if (pageNumber !== 4) {
+
         const video = document.querySelector(".video-container iframe");
 
         if (video) {
@@ -42,6 +44,7 @@ function nextPage(pageNumber) {
 // ===================================
 
 function openLetter() {
+
     const letter = document.getElementById("letter");
 
     if (letter) {
@@ -50,39 +53,51 @@ function openLetter() {
 }
 
 // ===================================
-// FLOATING HEARTS AND STARS
+// FLOATING BACKGROUND EFFECTS
+// Reduced frequency for performance
 // ===================================
 
 const symbols = ["💗", "💕", "✨", "🌸", "💖"];
 
 function createFloating() {
+
     const effects = document.getElementById("effects");
 
     if (!effects) return;
 
+    // Limit background effects
+    if (effects.children.length >= 10) return;
+
     const item = document.createElement("div");
 
     item.className = "floating";
+
     item.textContent = symbols[
         Math.floor(Math.random() * symbols.length)
     ];
 
     item.style.left = Math.random() * 100 + "%";
-    item.style.fontSize = (15 + Math.random() * 25) + "px";
-    item.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    item.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    item.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
 
     effects.appendChild(item);
 
     setTimeout(() => item.remove(), 11000);
 }
 
-setInterval(createFloating, 600);
+// Create fewer background effects
+setInterval(createFloating, 1800);
 
 // ===================================
 // BIRTHDAY CELEBRATION
 // ===================================
 
 function celebrate() {
+
     const wishMessage = document.getElementById("wishMessage");
 
     if (wishMessage) {
@@ -98,17 +113,23 @@ function celebrate() {
         "#ff99c8"
     ];
 
-    for (let i = 0; i < 150; i++) {
+    // Reduced confetti count for better mobile performance
+    for (let i = 0; i < 50; i++) {
+
         const piece = document.createElement("div");
 
         piece.className = "confetti";
+
         piece.style.left = Math.random() * 100 + "vw";
 
         piece.style.backgroundColor =
             colors[Math.floor(Math.random() * colors.length)];
 
-        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
-        piece.style.animationDelay = Math.random() * 1.5 + "s";
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
 
         document.body.appendChild(piece);
 
@@ -128,347 +149,292 @@ const unlockDate = new Date(
 let countdownInterval = null;
 
 // ===================================
-// BIRTHDAY ARCADE GAME
+// FIND THE MATCHING HEARTS
 // ===================================
 
-let heartScore = 0;
-let heartTimeLeft = 60;
-let heartCombo = 0;
+const heartSymbols = [
+    "💗",
+    "🌸",
+    "🧸",
+    "🎀",
+    "⭐",
+    "🍓"
+];
+
+let heartCards = [];
+let firstCard = null;
+let secondCard = null;
+
+let moveCount = 0;
+let matchCount = 0;
+
+let lockBoard = false;
 let gameRunning = false;
-let currentGameLevel = 1;
 
-let gameSpawnInterval = null;
-let gameTimerInterval = null;
+let mismatchTimeout = null;
 
-const winningScore = 30;
+// ===================================
+// START OR RESTART GAME
+// ===================================
 
-// Start or restart the game
 function startHeartGame() {
+
     const panel = document.getElementById("heartGamePanel");
-    const arena = document.getElementById("heartArena");
+
     const startButton = document.getElementById("startGameButton");
+
     const replayButton = document.getElementById("replayGameButton");
-    const message = document.getElementById("heartGameMessage");
+
     const reward = document.getElementById("birthdayReward");
 
-    if (
-        !panel ||
-        !arena ||
-        !startButton ||
-        !replayButton ||
-        !message ||
-        !reward
-    ) {
-        console.error("Birthday Arcade elements are missing.");
+    const message = document.getElementById("heartGameMessage");
+
+    const grid = document.getElementById("heartGrid");
+
+    if (!panel || !grid || !startButton || !replayButton || !reward) {
+        console.error("Matching game elements are missing.");
         return;
     }
 
-    // Stop previous game timers
-    clearInterval(gameSpawnInterval);
-    clearInterval(gameTimerInterval);
+    // Cancel previous mismatch timer
+    clearTimeout(mismatchTimeout);
 
-    heartScore = 0;
-    heartTimeLeft = 60;
-    heartCombo = 0;
-    currentGameLevel = 1;
+    // Reset game values
+    moveCount = 0;
+    matchCount = 0;
+
+    firstCard = null;
+    secondCard = null;
+
+    lockBoard = false;
     gameRunning = true;
 
-    arena.innerHTML = "";
+    // Reset display
     panel.style.display = "block";
 
     startButton.style.display = "none";
     replayButton.style.display = "none";
+
     reward.classList.remove("show");
 
-    document.getElementById("heartScore").textContent = "0";
-    document.getElementById("heartTime").textContent = "60";
-    document.getElementById("heartCombo").textContent = "Combo: 0";
-    document.getElementById("heartLevel").textContent = "Level 1: Sweet";
+    document.getElementById("moveCount").textContent = "0";
+    document.getElementById("matchCount").textContent = "0";
 
     message.textContent =
-        "Catch pink and golden hearts. Avoid the broken ones! 💗";
+        "Find all 6 matching pairs! Good luck, Kate! 💗";
 
-    // First heart appears immediately
-    createHeart();
+    // Create pairs
+    heartCards = [...heartSymbols, ...heartSymbols];
 
-    // Start spawning hearts
-    gameSpawnInterval = setInterval(createHeart, 750);
+    // Shuffle cards
+    shuffleCards(heartCards);
 
-    // Start the 60-second timer
-    gameTimerInterval = setInterval(() => {
-        if (!gameRunning) return;
+    // Remove old cards
+    grid.innerHTML = "";
 
-        heartTimeLeft--;
+    // Create new cards
+    heartCards.forEach((symbol, index) => {
 
-        document.getElementById("heartTime").textContent =
-            heartTimeLeft;
+        const card = document.createElement("button");
 
-        if (heartTimeLeft <= 0) {
-            finishHeartGame(false);
-        }
-    }, 1000);
+        card.type = "button";
+
+        card.className = "heart-card";
+
+        card.dataset.symbol = symbol;
+
+        card.dataset.index = index;
+
+        card.setAttribute("aria-label", "Hidden card");
+
+        card.addEventListener("click", () => {
+            flipCard(card);
+        });
+
+        grid.appendChild(card);
+    });
 }
 
-// Determine game difficulty
-function getGameLevel() {
-    if (heartScore >= 20) {
-        return {
-            number: 3,
-            name: "Level 3: Love Expert",
-            speed: 1.5,
-            spawn: 500
-        };
+// ===================================
+// SHUFFLE CARDS
+// ===================================
+
+function shuffleCards(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]];
     }
 
-    if (heartScore >= 10) {
-        return {
-            number: 2,
-            name: "Level 2: Heart Hunter",
-            speed: 1.2,
-            spawn: 620
-        };
-    }
-
-    return {
-        number: 1,
-        name: "Level 1: Sweet",
-        speed: 1,
-        spawn: 750
-    };
+    return array;
 }
 
-// Update difficulty only when the player reaches a new level
-function updateGameDifficulty() {
-    const level = getGameLevel();
+// ===================================
+// FLIP CARD
+// ===================================
 
-    document.getElementById("heartLevel").textContent =
-        level.name;
+function flipCard(card) {
 
-    if (level.number !== currentGameLevel) {
-        currentGameLevel = level.number;
+    // Ignore taps if game is not active
+    if (!gameRunning || lockBoard) return;
 
-        clearInterval(gameSpawnInterval);
-
-        gameSpawnInterval = setInterval(
-            createHeart,
-            level.spawn
-        );
-
-        document.getElementById("heartGameMessage").textContent =
-            "LEVEL UP! " + level.name + " 🔥";
-    }
-}
-
-// Create a falling heart
-function createHeart() {
-    if (!gameRunning) return;
-
-    const arena = document.getElementById("heartArena");
-
-    if (!arena) return;
-
-    const hint = arena.querySelector(".arena-hint");
-
-    if (hint) {
-        hint.remove();
+    // Ignore already revealed or matched cards
+    if (
+        card.classList.contains("revealed") ||
+        card.classList.contains("matched")
+    ) {
+        return;
     }
 
-    const heart = document.createElement("button");
+    // Reveal the selected card
+    card.classList.add("revealed");
 
-    heart.type = "button";
-    heart.className = "heart-target";
+    card.textContent = card.dataset.symbol;
 
-    const random = Math.random();
-
-    let points = 1;
-    let type = "pink";
-
-    // 15% chance for golden heart
-    if (random < 0.15) {
-        heart.textContent = "💛";
-        heart.classList.add("golden");
-        points = 3;
-        type = "golden";
-    }
-
-    // 10% chance for broken heart
-    else if (random < 0.25) {
-        heart.textContent = "💔";
-        heart.classList.add("broken");
-        points = -2;
-        type = "broken";
-    }
-
-    // Normal pink heart
-    else {
-        const pinkHearts = ["💗", "💕", "💖", "💘", "❤️"];
-
-        heart.textContent =
-            pinkHearts[Math.floor(Math.random() * pinkHearts.length)];
-    }
-
-    // Random horizontal position
-    const maxLeft = Math.max(0, arena.clientWidth - 44);
-
-    heart.style.left = Math.random() * maxLeft + "px";
-
-    // Faster falling speed as the player levels up
-    const level = getGameLevel();
-
-    const fallDuration = Math.max(
-        1.3,
-        (3.1 - Math.random() * 0.5) / level.speed
+    card.setAttribute(
+        "aria-label",
+        "Card showing " + card.dataset.symbol
     );
 
-    heart.style.animationDuration = fallDuration + "s";
+    // First card selection
+    if (!firstCard) {
 
-    // Catch heart
-    heart.addEventListener("click", () => {
-        if (!gameRunning || !heart.isConnected) return;
+        firstCard = card;
 
-        heart.remove();
+        return;
+    }
 
-        const message = document.getElementById("heartGameMessage");
+    // Second card selection
+    secondCard = card;
 
-        if (type === "broken") {
-            heartScore = Math.max(0, heartScore + points);
-            heartCombo = 0;
+    moveCount++;
 
-            message.textContent =
-                "Oops! Broken heart! -2 points 💔";
-        } else {
-            heartScore += points;
-            heartCombo++;
+    document.getElementById("moveCount").textContent =
+        moveCount;
 
-            if (type === "golden") {
-                message.textContent =
-                    "GOLDEN HEART! +3 points! 🌟";
-            } else {
-                message.textContent =
-                    "Nice catch! 💗";
-            }
-
-            // Combo bonus every 5 consecutive good catches
-            if (heartCombo > 0 && heartCombo % 5 === 0) {
-                heartScore += 5;
-
-                message.textContent =
-                    "AMAZING! 5 COMBO BONUS! +5 points! 🔥";
-            }
-        }
-
-        // Update score and combo display
-        document.getElementById("heartScore").textContent =
-            heartScore;
-
-        document.getElementById("heartCombo").textContent =
-            "Combo: " + heartCombo;
-
-        // Animate score
-        const scoreElement = document.getElementById("heartScore");
-
-        scoreElement.classList.remove("score-pop");
-
-        void scoreElement.offsetWidth;
-
-        scoreElement.classList.add("score-pop");
-
-        // Check for level changes
-        updateGameDifficulty();
-
-        // Check winning condition
-        if (heartScore >= winningScore) {
-            finishHeartGame(true);
-        }
-    });
-
-    // Remove heart when it reaches the bottom
-    heart.addEventListener("animationend", () => {
-        heart.remove();
-    });
-
-    arena.appendChild(heart);
+    checkMatch();
 }
 
-// End the game
-function finishHeartGame(won, customMessage = null) {
-    if (!gameRunning) return;
+// ===================================
+// CHECK IF CARDS MATCH
+// ===================================
+
+function checkMatch() {
+
+    const message = document.getElementById("heartGameMessage");
+
+    const isMatch =
+        firstCard.dataset.symbol === secondCard.dataset.symbol;
+
+    if (isMatch) {
+
+        // Matching pair
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        firstCard.disabled = true;
+        secondCard.disabled = true;
+
+        matchCount++;
+
+        document.getElementById("matchCount").textContent =
+            matchCount;
+
+        message.textContent =
+            "Yay! You found a matching pair! 💕";
+
+        resetSelectedCards();
+
+        // Check if all pairs have been found
+        if (matchCount === 6) {
+            finishMatchingGame();
+        }
+
+    } else {
+
+        // Incorrect pair
+        lockBoard = true;
+
+        message.textContent =
+            "Not quite! Try another pair. 💗";
+
+        mismatchTimeout = setTimeout(() => {
+
+            if (firstCard) {
+
+                firstCard.classList.remove("revealed");
+
+                firstCard.textContent = "";
+
+                firstCard.setAttribute("aria-label", "Hidden card");
+            }
+
+            if (secondCard) {
+
+                secondCard.classList.remove("revealed");
+
+                secondCard.textContent = "";
+
+                secondCard.setAttribute("aria-label", "Hidden card");
+            }
+
+            resetSelectedCards();
+
+        }, 800);
+    }
+}
+
+// ===================================
+// RESET SELECTED CARDS
+// ===================================
+
+function resetSelectedCards() {
+
+    firstCard = null;
+    secondCard = null;
+
+    lockBoard = false;
+}
+
+// ===================================
+// FINISH GAME
+// ===================================
+
+function finishMatchingGame() {
 
     gameRunning = false;
 
-    clearInterval(gameSpawnInterval);
-    clearInterval(gameTimerInterval);
-
-    const arena = document.getElementById("heartArena");
     const message = document.getElementById("heartGameMessage");
-    const replayButton = document.getElementById("replayGameButton");
+
     const reward = document.getElementById("birthdayReward");
 
-    if (arena) {
-        arena.innerHTML = "";
-    }
+    const replayButton = document.getElementById("replayGameButton");
 
-    if (customMessage) {
-        message.textContent = customMessage;
-    }
+    message.textContent =
+        "YOU DID IT, KATE! 🏆 You found all 6 matching pairs! 💗";
 
-    else if (won) {
-        message.textContent =
-            "YOU DID IT, KATE! 30 POINTS! You're a Heart Champion! 🏆💗";
+    reward.classList.add("show");
 
-        if (reward) {
-            reward.classList.add("show");
-        }
-
-        // Celebration animation
-        for (let i = 0; i < 12; i++) {
-            setTimeout(createGameCelebrationHeart, i * 120);
-        }
-    }
-
-    else {
-        message.textContent =
-            "Time's up! You scored " + heartScore +
-            " points. Give it another try, Kate! 💕";
-    }
-
-    if (replayButton) {
-        replayButton.style.display = "inline-block";
-    }
-}
-
-// Celebration hearts after winning
-function createGameCelebrationHeart() {
-    const item = document.createElement("div");
-
-    item.textContent = ["💗", "💖", "💕", "✨"][
-        Math.floor(Math.random() * 4)
-    ];
-
-    item.style.position = "fixed";
-    item.style.left = Math.random() * 90 + "vw";
-    item.style.top = Math.random() * 80 + "vh";
-    item.style.fontSize = "28px";
-    item.style.pointerEvents = "none";
-    item.style.zIndex = "10000";
-    item.style.animation = "float 1.5s ease forwards";
-
-    document.body.appendChild(item);
-
-    setTimeout(() => item.remove(), 1600);
+    replayButton.style.display = "inline-block";
 }
 
 // ===================================
-// UPDATE COUNTDOWN
+// COUNTDOWN UPDATE
 // ===================================
 
 function updateCountdown() {
+
     const countdownScreen =
         document.getElementById("countdownScreen");
 
     const daysElement = document.getElementById("days");
+
     const hoursElement = document.getElementById("hours");
+
     const minutesElement = document.getElementById("minutes");
+
     const secondsElement = document.getElementById("seconds");
 
     if (
@@ -486,6 +452,7 @@ function updateCountdown() {
 
     // Birthday surprise is unlocked
     if (distance <= 0) {
+
         countdownScreen.style.display = "none";
 
         if (countdownInterval !== null) {
@@ -493,10 +460,11 @@ function updateCountdown() {
         }
 
         if (gameRunning) {
-            finishHeartGame(
-                false,
-                "Your birthday surprise is ready! 💗"
-            );
+
+            gameRunning = false;
+
+            clearTimeout(mismatchTimeout);
+
         }
 
         return;
@@ -521,8 +489,11 @@ function updateCountdown() {
     );
 
     daysElement.textContent = String(days).padStart(2, "0");
+
     hoursElement.textContent = String(hours).padStart(2, "0");
+
     minutesElement.textContent = String(minutes).padStart(2, "0");
+
     secondsElement.textContent = String(seconds).padStart(2, "0");
 }
 
